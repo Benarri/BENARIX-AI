@@ -1,0 +1,11 @@
+export const $=s=>document.querySelector(s);
+export const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+export const today=()=>new Date().toISOString().slice(0,10);
+export const uid=()=>crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(16).slice(2)}`;
+export const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export function toast(message,type="success"){const el=document.createElement("div");el.className=`toast ${type==="error"?"error":""}`;el.textContent=message;$("#toastRegion").append(el);setTimeout(()=>el.remove(),3300)}
+export function confirmAction(title,message){return new Promise(resolve=>{const back=$("#modalBackdrop");$("#modalTitle").textContent=title;$("#modalMessage").textContent=message;back.classList.remove("hidden");const finish=v=>{back.classList.add("hidden");$("#modalConfirm").removeEventListener("click",yes);$("#modalCancel").removeEventListener("click",no);resolve(v)};const yes=()=>finish(true),no=()=>finish(false);$("#modalConfirm").addEventListener("click",yes);$("#modalCancel").addEventListener("click",no)})}
+export function downloadFile(name,content,type="application/json"){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+export const formatDate=(s,opts={month:"short",day:"numeric"})=>s?new Date(s+"T12:00:00").toLocaleDateString(undefined,opts):"No deadline";
+export function setView(name){$$(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${name}`));$$(".nav-link[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const titles={dashboard:"Overview",assistant:"AI Assistant",terminal:"Command Terminal",tasks:"Task Centre",habits:"Habit Intelligence",notes:"Notes & Journal",focus:"Focus Mode",memory:"Personal Memory",analytics:"Analytics",settings:"Settings"};$("#pageTitle").textContent=titles[name]||name;$("#topEyebrow").textContent=name==="dashboard"?"PERSONAL COMMAND CENTRE":"BENARIX AI / "+name.toUpperCase();$("#sidebar").classList.remove("open");window.dispatchEvent(new CustomEvent("viewchange",{detail:name}))}
+export function greeting(){const h=new Date().getHours();return h<12?"morning":h<17?"afternoon":"evening"}

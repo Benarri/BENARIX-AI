@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="BENARIX AI — your personal intelligence and productivity system.">
+  <title>BENARIX AI — Personal Intelligence System</title>
+  <link rel="icon" href="assets/icons/benarix-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen" aria-label="Starting BENARIX AI">
+    <div class="boot-mark">BX</div>
+    <div class="boot-name">BENARIX <span>AI</span></div>
+    <p class="boot-sub">PERSONAL INTELLIGENCE SYSTEM</p>
+    <div class="boot-track"><i id="bootProgress"></i></div>
+    <p class="boot-status" id="bootStatus">INITIALISING CORE SYSTEMS...</p>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">BX</div>
+        <div><strong>BENARIX <span>AI</span></strong><small>PERSONAL INTELLIGENCE</small></div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">×</button>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar" id="avatarInitials">B</div>
+        <div class="profile-mini-text"><strong id="sidebarName">Operator</strong><small><i class="status-dot"></i> LOCAL SYSTEM ONLINE</small></div>
+      </div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-link active" data-view="dashboard"><span>◈</span> Overview <kbd>1</kbd></button>
+        <button class="nav-link" data-view="assistant"><span>✧</span> AI Assistant <kbd>2</kbd></button>
+        <button class="nav-link" data-view="terminal"><span>⌘</span> Command Terminal <kbd>3</kbd></button>
+        <p class="nav-label">PRODUCTIVITY</p>
+        <button class="nav-link" data-view="tasks"><span>▤</span> Tasks <b class="nav-count" id="taskCount">0</b></button>
+        <button class="nav-link" data-view="habits"><span>◷</span> Habits</button>
+        <button class="nav-link" data-view="notes"><span>▧</span> Notes & Journal</button>
+        <button class="nav-link" data-view="focus"><span>◉</span> Focus Mode</button>
+        <p class="nav-label">INTELLIGENCE</p>
+        <button class="nav-link" data-view="memory"><span>⌬</span> Personal Memory</button>
+        <button class="nav-link" data-view="analytics"><span>▥</span> Analytics</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card"><div class="system-card-head"><span>CORE STATUS</span><i class="status-dot"></i></div><strong>ALL SYSTEMS NOMINAL</strong><small>Local-first engine · v1.0</small></div>
+        <button class="nav-link" id="aboutButton"><span>ⓘ</span> About BENARIX AI</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button><div><span class="eyebrow" id="topEyebrow">PERSONAL COMMAND CENTRE</span><h1 id="pageTitle">Overview</h1></div></div>
+        <div class="topbar-right"><div class="live-clock"><strong id="liveClock">00:00:00</strong><small id="liveDate">LOADING DATE</small></div><button class="icon-btn" id="soundToggle" title="Toggle interface sounds" aria-label="Toggle sounds">♫</button><button class="icon-btn" id="notificationButton" title="Notifications">♧<i class="notification-dot" id="notificationDot"></i></button><button class="avatar top-avatar" id="topAvatar">B</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR SYSTEM IS READY</p><h2>Good <span id="greeting">day</span>, <span class="accent" id="welcomeName">Operator</span>.</h2><p class="muted">Your personal command centre. Make today count.</p></div><div class="date-chip"><span>◷</span><div><strong id="todayLabel">TODAY</strong><small id="todayLong">—</small></div></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon cyan">◎</div><span>PRODUCTIVITY SCORE</span><strong id="productivityScore">0<span>/100</span></strong><small>Based on today's recorded activity</small></article>
+          <article class="stat-card"><div class="stat-icon gold">✓</div><span>TASKS COMPLETED</span><strong id="tasksDone">0<span> / 0</span></strong><small>Today's task progress</small></article>
+          <article class="stat-card"><div class="stat-icon green">◷</div><span>ACTIVE HABITS</span><strong id="activeHabits">0</strong><small>Habits you're tracking</small></article>
+          <article class="stat-card"><div class="stat-icon blue">◉</div><span>FOCUS TIME</span><strong id="focusMinutes">0<span> min</span></strong><small>Completed focus sessions today</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel intelligence-panel"><div class="panel-heading"><div><p class="eyebrow">BENARIX CORE</p><h3>Intelligence interface</h3></div><span class="live-pill"><i></i> ONLINE</span></div><div class="core-stage"><div class="core-orbit orbit-one"></div><div class="core-orbit orbit-two"></div><div class="core-orbit orbit-three"></div><div class="core-glow"><span>BX</span></div><div class="core-caption">LOCAL INTELLIGENCE ENGINE</div></div><p class="core-message" id="coreMessage">Standing by. What would you like to accomplish?</p><button class="primary-btn" data-go="assistant">Talk to BENARIX AI <span>→</span></button></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">DAILY BRIEFING</p><h3>Mission overview</h3></div><span class="subtle-icon">✧</span></div><div id="briefingContent" class="briefing-content"></div><button class="text-btn" id="refreshBriefing">Generate fresh briefing →</button></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PRIORITIES</p><h3>Today's tasks</h3></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="dashboardTasks" class="compact-list empty-state">No tasks added yet.</div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">CONSISTENCY</p><h3>Habit check-in</h3></div><button class="text-btn" data-go="habits">Manage →</button></div><div id="dashboardHabits" class="compact-list empty-state">Create your first habit to begin.</div></article>
+        </div>
+        <article class="panel activity-panel"><div class="panel-heading"><div><p class="eyebrow">SYSTEM LOG</p><h3>Recent activity</h3></div><button class="text-btn" data-go="analytics">View analytics →</button></div><div id="recentActivity" class="activity-list empty-state">Your activity will appear here.</div></article>
+      </section>
+
+      <section class="view" id="view-assistant">
+        <div class="section-intro"><div><p class="eyebrow">CONVERSATIONAL INTERFACE</p><h2>Your personal assistant.</h2><p class="muted">Ask questions, manage your workspace, or use recognised commands.</p></div><button class="secondary-btn" id="clearChat">Clear conversation</button></div>
+        <div class="assistant-layout"><div class="panel chat-panel"><div class="chat-top"><div class="assistant-identity"><div class="mini-core">BX</div><div><strong>BENARIX AI</strong><small><i class="status-dot"></i> READY TO ASSIST</small></div></div><button class="icon-btn" id="voiceStop" title="Stop speaking">■</button></div><div class="chat-messages" id="chatMessages" aria-live="polite"></div><div class="suggestion-row"><button class="suggestion" data-prompt="Give me my daily briefing">Daily briefing</button><button class="suggestion" data-prompt="Show my tasks">Show tasks</button><button class="suggestion" data-prompt="How productive was I today?">My productivity</button><button class="suggestion" data-prompt="What do you remember about me?">My memory</button></div><form class="chat-form" id="chatForm"><button type="button" class="icon-btn mic-btn" id="micButton" title="Voice input">🎙</button><input id="chatInput" autocomplete="off" placeholder="Message BENARIX AI or type a command..." aria-label="Message assistant"><button class="send-btn" type="submit">SEND ↗</button></form><div class="chat-foot">ENTER TO SEND <span>•</span> YOUR DATA STAYS ON THIS DEVICE</div></div><aside class="panel assistant-side"><p class="eyebrow">COMMAND QUICKSTART</p><h3>Try saying...</h3><div class="command-examples"><button data-prompt="What time is it?">“What time is it?”</button><button data-prompt="Start focus mode">“Start focus mode”</button><button data-prompt="Add a task to revise JavaScript">“Add a task to revise JavaScript”</button><button data-prompt="Remember that I enjoy programming">“Remember that I enjoy programming”</button><button data-prompt="Open my notes">“Open my notes”</button></div><div class="privacy-note"><span>⌑</span><strong>Local intelligence</strong><p>This assistant uses a built-in command engine and your saved local data. It does not send your conversations to an AI server.</p></div></aside></div>
+      </section>
+
+      <section class="view" id="view-terminal">
+        <div class="section-intro"><div><p class="eyebrow">DIRECT SYSTEM INTERFACE</p><h2>Command terminal.</h2><p class="muted">An application command line. It does not access your operating system.</p></div><button class="secondary-btn" id="terminalClear">Clear terminal</button></div>
+        <div class="terminal-window"><div class="terminal-title"><div class="window-dots"><i></i><i></i><i></i></div><span>BENARIX_CORE — LOCAL SHELL</span><span class="terminal-secure">● SECURE LOCAL SESSION</span></div><div class="terminal-output" id="terminalOutput" aria-live="polite"></div><form class="terminal-input-row" id="terminalForm"><span>operator@benarix:~$</span><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">EXECUTE</button></form><div class="terminal-hint">TYPE <b>help</b> TO VIEW AVAILABLE COMMANDS</div></div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="section-intro"><div><p class="eyebrow">EXECUTION MANAGEMENT</p><h2>Task centre.</h2><p class="muted">Turn your plans into completed work.</p></div></div>
+        <div class="panel"><form id="taskForm" class="entry-form"><input id="taskTitle" required maxlength="120" placeholder="What needs to get done?"><select id="taskPriority" aria-label="Priority"><option value="normal">Normal priority</option><option value="high">High priority</option><option value="low">Low priority</option></select><input id="taskDue" type="date" aria-label="Due date"><button class="primary-btn" type="submit">＋ Add task</button></form><div class="toolbar"><div class="filter-tabs" id="taskFilters"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="active">Active</button><button class="filter-tab" data-filter="completed">Completed</button><button class="filter-tab" data-filter="overdue">Overdue</button></div><input class="search-input" id="taskSearch" placeholder="Search tasks..." aria-label="Search tasks"></div><div id="taskList" class="task-list"></div></div>
+      </section>
+
+      <section class="view" id="view-habits">
+        <div class="section-intro"><div><p class="eyebrow">BEHAVIOUR & CONSISTENCY</p><h2>Habit intelligence.</h2><p class="muted">Build routines through small, trackable actions.</p></div></div>
+        <div class="stats-grid habit-stats"><article class="stat-card"><span>COMPLETED TODAY</span><strong id="habitToday">0<span> / 0</span></strong></article><article class="stat-card"><span>WEEKLY COMPLETION</span><strong id="habitWeekly">0<span>%</span></strong></article><article class="stat-card"><span>BEST CURRENT STREAK</span><strong id="habitStreak">0<span> days</span></strong></article></div>
+        <div class="panel"><form id="habitForm" class="entry-form"><input id="habitName" required maxlength="80" placeholder="e.g. Practise JavaScript"><select id="habitFrequency"><option value="daily">Every day</option><option value="weekly">Weekly target</option></select><input id="habitTarget" type="number" min="1" max="7" value="1" aria-label="Weekly target"><button class="primary-btn" type="submit">＋ Create habit</button></form><div id="habitList" class="habit-list"></div></div>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="section-intro"><div><p class="eyebrow">KNOWLEDGE WORKSPACE</p><h2>Notes & journal.</h2><p class="muted">Capture ideas, class notes, plans and reflections.</p></div><button class="primary-btn" id="newNoteButton">＋ New note</button></div>
+        <div class="notes-layout"><div class="panel notes-sidebar"><input id="noteSearch" class="search-input full" placeholder="Search notes..."><div class="filter-tabs vertical" id="noteFilters"><button class="filter-tab active" data-filter="all">All entries</button><button class="filter-tab" data-filter="note">Notes</button><button class="filter-tab" data-filter="journal">Journal</button><button class="filter-tab" data-filter="pinned">Pinned</button></div><div id="notesList" class="notes-list"></div></div><div class="panel note-editor"><div class="note-editor-head"><select id="noteType" aria-label="Entry type"><option value="note">NOTE</option><option value="journal">JOURNAL</option></select><button class="text-btn" id="pinNoteButton">☆ Pin entry</button></div><input id="noteTitle" class="note-title-input" placeholder="Untitled entry" maxlength="120"><textarea id="noteBody" placeholder="Start writing... Your entry saves automatically." rows="14"></textarea><div class="note-editor-foot"><span id="noteSaveStatus">Ready for your thoughts.</span><button class="danger-text" id="deleteNoteButton">Delete entry</button></div></div></div>
+      </section>
+
+      <section class="view" id="view-focus">
+        <div class="section-intro"><div><p class="eyebrow">DEEP WORK PROTOCOL</p><h2>Focus mode.</h2><p class="muted">Protect your attention. Work with intention.</p></div><span class="live-pill"><i></i> FOCUS ENGINE</span></div>
+        <div class="focus-layout"><div class="panel focus-panel"><div class="focus-mode-tabs" id="focusModes"><button class="active" data-mode="focus">FOCUS</button><button data-mode="short">SHORT BREAK</button><button data-mode="long">LONG BREAK</button></div><div class="timer-ring" id="timerRing"><div><strong id="timerDisplay">25:00</strong><small id="timerLabel">TIME TO FOCUS</small></div></div><div class="timer-controls"><button class="primary-btn" id="timerStart">START SESSION</button><button class="secondary-btn" id="timerReset">RESET</button></div><div class="custom-duration"><label for="customMinutes">Custom duration (minutes)</label><input id="customMinutes" type="number" min="1" max="180" value="25"><button class="text-btn" id="applyDuration">Apply</button></div><p class="muted center" id="focusSessionInfo">Completed sessions today: 0</p></div><div class="panel focus-side"><p class="eyebrow">FOCUS GUIDANCE</p><h3>One thing at a time.</h3><p class="muted">Choose one meaningful task. Silence distractions. When the timer ends, take a real break.</p><div class="focus-tip"><span>01</span><div><strong>Define the mission</strong><p>Write down the one outcome you want from this session.</p></div></div><div class="focus-tip"><span>02</span><div><strong>Protect your attention</strong><p>Close unrelated tabs and keep your phone away.</p></div></div><div class="focus-tip"><span>03</span><div><strong>Record the win</strong><p>Completed focus sessions are saved in your local analytics.</p></div></div></div></div>
+      </section>
+
+      <section class="view" id="view-memory">
+        <div class="section-intro"><div><p class="eyebrow">PERSONAL CONTEXT ENGINE</p><h2>What BENARIX knows.</h2><p class="muted">You control every saved detail. Nothing is collected secretly.</p></div><button class="secondary-btn" id="exportMemory">Export memories</button></div>
+        <div class="memory-layout"><div class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PROFILE</p><h3>Personal profile</h3></div><span class="subtle-icon">⌬</span></div><form id="profileForm" class="profile-form"><label>Preferred name<input id="profileName" maxlength="60" placeholder="What should I call you?"></label><label>Occupation / study area<input id="profileOccupation" maxlength="100" placeholder="e.g. ICT student"></label><label>Interests<input id="profileInterests" maxlength="240" placeholder="e.g. programming, chess, technology"></label><label>Personal goals<textarea id="profileGoals" rows="3" maxlength="500" placeholder="What are you working towards?"></textarea></label><label>Learning preference<select id="profileLearning"><option value="">Choose preference</option><option>Step-by-step explanations</option><option>Hands-on practice</option><option>Visual examples</option><option>Intensive structured learning</option><option>Independent exploration</option></select></label><label>Preferred working hours<input id="profileHours" maxlength="80" placeholder="e.g. evenings"></label><button class="primary-btn" type="submit">Save profile</button></form></div><div class="panel"><div class="panel-heading"><div><p class="eyebrow">SAVED CONTEXT</p><h3>Personal memories</h3></div><span class="memory-count" id="memoryCount">0 ITEMS</span></div><form id="memoryForm" class="memory-add"><input id="memoryText" required maxlength="300" placeholder="Something you'd like BENARIX to remember"><select id="memoryCategory"><option value="general">General</option><option value="education">Education</option><option value="interests">Interests</option><option value="goals">Goals</option><option value="skills">Skills</option><option value="preferences">Preferences</option></select><button class="primary-btn" type="submit">＋ Save</button></form><input id="memorySearch" class="search-input full" placeholder="Search saved memories..."><div id="memoryList" class="memory-list"></div><div class="privacy-note"><span>⌑</span><strong>Your privacy matters</strong><p>Memories are stored in this browser's local storage. They are not encrypted by default. Do not save passwords, financial secrets or highly sensitive information.</p></div></div></div>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="section-intro"><div><p class="eyebrow">PERFORMANCE INTELLIGENCE</p><h2>Your progress, measured.</h2><p class="muted">Every metric is calculated from activity recorded in this application.</p></div><select id="analyticsRange" class="range-select"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+        <div class="stats-grid"><article class="stat-card"><span>TASKS COMPLETED</span><strong id="analyticsTasks">0</strong></article><article class="stat-card"><span>HABIT CHECK-INS</span><strong id="analyticsHabits">0</strong></article><article class="stat-card"><span>FOCUS MINUTES</span><strong id="analyticsFocus">0</strong></article><article class="stat-card"><span>RECORDED DAYS</span><strong id="analyticsDays">0</strong></article></div>
+        <div class="analytics-grid"><article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">DAILY ACTIVITY</p><h3>Productivity trend</h3></div></div><div id="productivityChart" class="bar-chart"></div></article><article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">HABIT CONSISTENCY</p><h3>Habit performance</h3></div></div><div id="habitChart" class="horizontal-chart"></div></article></div><article class="panel"><div class="panel-heading"><div><p class="eyebrow">OBSERVATIONS</p><h3>Data-based insights</h3></div></div><div id="analyticsInsights" class="insight-list"></div></article>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-intro"><div><p class="eyebrow">SYSTEM CONFIGURATION</p><h2>Settings & privacy.</h2><p class="muted">Make BENARIX AI work the way you prefer.</p></div></div>
+        <div class="settings-grid"><article class="panel"><p class="eyebrow">APPEARANCE</p><h3>Interface theme</h3><div class="theme-options"><button class="theme-choice active" data-theme="cyan"><i class="theme-dot cyan-dot"></i>Cyber cyan</button><button class="theme-choice" data-theme="gold"><i class="theme-dot gold-dot"></i>Champagne gold</button><button class="theme-choice" data-theme="green"><i class="theme-dot green-dot"></i>Matrix green</button></div><div class="setting-row"><div><strong>Fullscreen mode</strong><small>Expand the application to fill your screen.</small></div><button class="secondary-btn" id="fullscreenButton">Enter fullscreen</button></div></article><article class="panel"><p class="eyebrow">SOUND ENGINE</p><h3>Audio preferences</h3><div class="setting-row"><div><strong>Interface sounds</strong><small>Clicks, alerts and confirmation tones.</small></div><label class="switch"><input type="checkbox" id="soundEnabled"><span></span></label></div><div class="setting-row"><div><strong>Ambient mode</strong><small>Subtle generated ambience while enabled.</small></div><label class="switch"><input type="checkbox" id="ambientEnabled"><span></span></label></div><label class="range-label">Master volume <input type="range" id="soundVolume" min="0" max="100" value="35"></label><div class="setting-row"><div><strong>Assistant voice responses</strong><small>Speak responses when supported by your browser.</small></div><label class="switch"><input type="checkbox" id="voiceEnabled"><span></span></label></div></article><article class="panel"><p class="eyebrow">DATA MANAGEMENT</p><h3>Your data belongs to you.</h3><p class="muted">All profile details, tasks, habits, notes and records stay in this browser unless you export them.</p><div class="data-actions"><button class="secondary-btn" id="exportData">↓ Export all data (JSON)</button><label class="secondary-btn import-label">↑ Import backup<input type="file" id="importData" accept=".json,application/json" hidden></label><button class="danger-btn" id="resetData">Reset all application data</button></div><p class="fine-print">Local browser storage is not encrypted by default. This app is not a password vault. Clearing browser data may remove your records; export backups regularly.</p></article><article class="panel"><p class="eyebrow">ACCESSIBILITY & SHORTCUTS</p><h3>Operator controls</h3><div class="shortcut-list"><div><kbd>Ctrl</kbd> + <kbd>K</kbd><span>Focus assistant input</span></div><div><kbd>Alt</kbd> + <kbd>1–3</kbd><span>Dashboard, assistant, terminal</span></div><div><kbd>Esc</kbd><span>Close mobile navigation / stop voice</span></div></div></article></div>
+      </section>
+
+      <footer class="app-footer"><span>© 2026 BENARIX AI</span><span>THINK BEYOND LIMITS..</span><span>LOCAL-FIRST INTELLIGENCE</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal-card"><div class="modal-mark">BX</div><h3 id="modalTitle">Confirm action</h3><p id="modalMessage">Are you sure?</p><div class="modal-actions"><button class="secondary-btn" id="modalCancel">Cancel</button><button class="danger-btn" id="modalConfirm">Confirm</button></div></div></div>
+  <div class="notification-popover hidden" id="notificationPopover"><div class="panel-heading"><h3>Notifications</h3><button class="text-btn" id="closeNotifications">Close</button></div><div id="notificationList" class="notification-list">No new notifications.</div></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
